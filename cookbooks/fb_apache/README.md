@@ -8,6 +8,9 @@ Requirements
 Attributes
 ----------
 * node['fb_apache']['manage_packages']
+* node['fb_apache']['restart_on_config_change'] — Set to `true` to restart
+  instead of reload when the base, sites, or extra configuration changes.
+  Defaults to `false`.
 * node['fb_apache']['sites'][$SITE][$CONFIG]
 * node['fb_apache']['sysconfig'][$KEY]
 * node['fb_apache']['sysconfig']['_extra_lines']

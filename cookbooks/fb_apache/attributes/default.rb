@@ -88,6 +88,7 @@ end
 default['fb_apache'] = {
   'sysconfig' => sysconfig,
   'manage_packages' => true,
+  'restart_on_config_change' => false,
   'enable_default_site' => true,
   'sites' => {},
   'status_config' => {

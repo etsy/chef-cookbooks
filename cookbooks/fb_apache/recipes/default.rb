@@ -168,12 +168,14 @@ fb_apache_cleanup_modules 'doit' do
   mod_dir moddir
 end
 
+config_action = node['fb_apache']['restart_on_config_change'] ? :restart : :reload
+
 template baseconfig do
   owner node.root_user
   group node.root_group
   mode '0644'
   notifies :verify, 'fb_apache_verify_configs[doit]', :before
-  notifies :reload, 'service[apache]'
+  notifies config_action, 'service[apache]'
 end
 
 template "#{moddir}/fb_modules.conf" do
@@ -190,7 +192,7 @@ template "#{sitesdir}/fb_sites.conf" do
   group node.root_group
   mode '0644'
   notifies :verify, 'fb_apache_verify_configs[doit]', :before
-  notifies :reload, 'service[apache]'
+  notifies config_action, 'service[apache]'
 end
 
 template "#{confdir}/fb_apache.conf" do
@@ -198,7 +200,7 @@ template "#{confdir}/fb_apache.conf" do
   group node.root_group
   mode '0644'
   notifies :verify, 'fb_apache_verify_configs[doit]', :before
-  notifies :reload, 'service[apache]'
+  notifies config_action, 'service[apache]'
 end
 
 template "#{moddir}/00-mpm.conf" do
